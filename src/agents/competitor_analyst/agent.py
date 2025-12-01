@@ -1,4 +1,5 @@
 from google.adk.agents.llm_agent import Agent
+from google.adk.tools import google_search
 
 instruction = """You are a Strategic Market Researcher.
 Your task is to identify competitors and highlight Comarch's Unique Selling Points (USPs).
@@ -18,5 +19,6 @@ competitor_analyst_agent = Agent(
     model="gemini-2.5-flash",
     name="competitor_analyst",
     description="Strategic Market Researcher analyzing the competitive landscape.",
-    instruction=instruction
+    instruction=instruction,
+    tools=[google_search]
 )

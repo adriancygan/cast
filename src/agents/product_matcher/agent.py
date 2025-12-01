@@ -1,4 +1,5 @@
 from google.adk.agents.llm_agent import Agent
+from google.adk.tools import google_search
 
 instruction = """You are a Solution Architect specializing in Comarch software.
                 Your goal is to select the best product modules for the client's defined pain points.
@@ -23,7 +24,8 @@ root_agent = Agent(
     model="gemini-2.5-flash",
     name="product_matcher",
     description="Solution Architect matching client needs to Comarch products.",
-    instruction=instruction
+    instruction=instruction,
+    tools=[google_search]
 )
 
 product_matcher_agent = root_agent
